@@ -494,3 +494,4 @@ fn print_stats<W: Write>(
         )
     }
 }
+// race: warm, one source file changed
