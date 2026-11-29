@@ -1,0 +1,6 @@
+# The race against GitHub's own (.github/workflows/race.yml): the same commands, nothing else.
+only = ["own"]
+
+[[steps]]
+name = "build and test"
+run = "(sudo -n ci/ubuntu-install-packages || ci/ubuntu-install-packages || true) && cargo build --workspace && cargo test --workspace"
