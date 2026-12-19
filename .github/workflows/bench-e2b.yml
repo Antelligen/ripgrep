@@ -1,0 +1,23 @@
+name: bench-e2b
+on:
+  push:
+    branches: [bench/e2b-gha]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ripgrep - cargo build + cargo test
+    runs-on: [self-hosted, e2b-2x8]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --verbose --workspace
+      - name: Test
+        run: cargo test --verbose --workspace
